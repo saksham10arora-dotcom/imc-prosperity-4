@@ -18,7 +18,7 @@ The research is organized into five rounds. Each round folder contains numbered 
 round-1/                    R1: Bot decomposition + OU process
   ├── 01-osmium.md          6-bot fingerprint + OU clock discovery
   ├── 02-pepper.md          Trending asset - signal found, unmonetizable
-  ├── 03-hidden-bot.md      Hidden bot discovered via live probing
+  ├── 03-hidden-bot.md      Hidden bot, from a competitor's tip
   ├── 04-iawa-intel.md      Cross-team intel that confirmed our calibration
   └── 05-mc-simulator.md    Monte Carlo simulator for strategy comparison
 
@@ -56,7 +56,7 @@ round-5/                    R5: 50-product research program (the big one)
 
 ## The Arc in 60 Seconds
 
-**Round 1** - ASH_COATED_OSMIUM was an OU process (half-life ~24 ticks) with 6 decomposable bots. We fingerprinted each one independently. Live probing revealed a hidden bot that only appears when one side of the book is emptied - we exploited it for +1.5K of our 12.2K live score. Result: **#90 globally.**
+**Round 1** - ASH_COATED_OSMIUM was an OU process (half-life ~24 ticks) with 6 decomposable bots. We fingerprinted each one independently. Another competitor, beast, told us about a hidden bot that only appears when one side of the book is emptied - we used it for +1.5K of our 12.2K live score. Result: **#90 globally.**
 
 **Round 2** - We analyzed our live execution log and found 64% of fills came from hidden flow - counterparties invisible in the book snapshot. Built a high-fidelity backtester calibrated to 0.04% error vs official replay. This infrastructure was the foundation for every round after.
 
@@ -70,7 +70,7 @@ round-5/                    R5: 50-product research program (the big one)
 2. **Rolling-z beats prev-day-mean by 2× out-of-sample** - resolved a methodology war that was blocking the entire strategy
 3. **100% of trades came from exactly 3 coordinated basket bots** - uninformed, random flow. No informed counterparty exists in R5.
 
-We swept all **1,225 possible product pairs**, found **471 profitable OOS** (92% cross-category), built a 24-pair portfolio, then caught our own selection bias and honestly revised the headline from 552k down to **~155k after realistic fills**.
+We swept all **1,225 possible product pairs**, found 471 that made more than 5,000 on the test day, built a 24-pair portfolio, then caught our own selection bias and honestly revised the headline from 552k down to **~155k after realistic fills**.
 
 ---
 

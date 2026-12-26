@@ -6,7 +6,7 @@
 
 | File | What it contains | Used in |
 |---|---|---|
-| `06_cross_category_oos.csv` | **Master file.** All 1,225 pairs with in-sample PnL, D4 OOS PnL, win rate, trade count. | Steps 04, 06 |
+| `06_cross_category_oos.csv` | **Master file.** All 1,225 pairs with 3-day PnL (`in_sample_pnl`, D2-D4, includes the test day), D4 PnL, win rate, trade count. | Steps 04, 06 |
 | `01_constraints.csv` | Sum statistics for all 10 categories (mean, std, range). PEBBLES std=2.8. | Step 02 |
 | `02_methodology.csv` | Head-to-head comparison of prev-day-mean vs rolling-z for 100 within-category pairs. | Step 03 |
 | `05_microstructure.csv` | ac1_dmid and ac1_dmicro for all 50 products, per-day and aggregate. | Step 01 |
