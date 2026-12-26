@@ -17,7 +17,7 @@
 | 03 | `03_window_sensitivity.py` | Tests windows {200, 500, 1000, 2000, 5000, 8000} on top pairs. PEBBLES prefers w=200 (11× better than w=8000). | `03_window_sensitivity.csv` |
 | 04 | `04_cross_category.py` | Exhaustive sweep of all 1,225 unordered pairs (in-sample, days 2–4 concatenated). | `04_cross_category.csv` |
 | 05 | `05_robot_microstructure.py` | ac1 forensics on all 50 products. Confirms IRONING ac1=-0.125 is quote-driven (not bid-ask bounce). Discovers DISHES, OXYGEN_SHAKE_EVENING_BREATH. | `05_microstructure.csv` |
-| 06 | `06_cross_category_oos.py` | Full 1,225-pair sweep with proper OOS (train D2+D3, test D4). Master file: 471 profitable pairs, 87% cross-category. | `06_cross_category_oos.csv` |
+| 06 | `06_cross_category_oos.py` | Full 1,225-pair sweep: 3-day PnL (D2-D4) and D4 PnL per pair. 471 pairs have a positive 3-day total and more than 5,000 on D4 (92% cross-category). For a clean train/test split use step 17. | `06_cross_category_oos.csv` |
 | 07 | `07_flow_imbalance.py` | Tests whether OBI or trade-flow predicts next-tick mid moves. OBI corr peaks at +0.13 for SNACKPACK; trade-flow ≈ 0. | `07_flow.csv` |
 | 08 | `08_portfolio_greedy.py` | Greedy K=1 and K=2 portfolio construction with position-limit conflict resolution. | `08_portfolio_K1.csv`, `08_portfolio_K2.csv` |
 | 09 | `09_day_stability.py` | Per-day PnL breakdown for the K=1 portfolio. Identifies the 13-pair "robust core" (positive every day). | `09_day_stability.csv` |

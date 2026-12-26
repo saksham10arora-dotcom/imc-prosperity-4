@@ -32,15 +32,26 @@ After resolving the methodology war in favor of rolling-z, we asked: why limit o
 
 Of the 1,225 pairs tested:
 
-- **471 pairs profitable** both in-sample and out-of-sample
+- **471 pairs** had a positive 3-day total **and** made more than 5,000 on day 4
 - **433 of those 471 (92%) were cross-category**
-- Total OOS PnL across all 471: **6.6 million**
+- Total day-4 PnL across all 471: **6.6 million**
 
-The cross-category edge was much larger than within-category. Here's why this was surprising: the initial research had focused entirely on within-category structure (PEBBLES constraint, SNACKPACK anti-correlation). But the rolling-z method found that *any* two products with complementary drift patterns could form a profitable pair.
+**Corrected:** this page used to call the 471 "profitable both in-sample and out-of-sample". That is not a fair test, because the `in_sample_pnl` column covers days 2 to 4, so it already includes the test day, and the pairs were picked by their day-4 result. Counted properly from `17_per_day_pairs.csv`, with days 2 and 3 for selection and day 4 for testing:
+
+| | Pairs |
+|---|---|
+| Positive on days 2+3 | 982 of 1,225 |
+| Positive on day 4, all pairs | 851 of 1,225 (69%) |
+| Positive on day 4, among pairs positive on days 2+3 | 662 of 982 (67%) |
+| Correlation between days 2+3 PnL and day 4 PnL | 0.01 |
+
+So being profitable on days 2 and 3 did not make a pair more likely to be profitable on day 4. The 92% is not evidence of a cross-category edge either: 1,125 of the 1,225 pairs (92%) are cross-category to begin with.
+
+Cross-category pairs still offered many more candidates than within-category ones. Here's why this was surprising: the initial research had focused entirely on within-category structure (PEBBLES constraint, SNACKPACK anti-correlation). But the rolling-z method found that *any* two products with complementary drift patterns could form a profitable pair.
 
 ### Top Cross-Category Pairs
 
-| Rank | Pair | OOS PnL |
+| Rank | Pair | 3-day PnL (days 2-4) |
 |---|---|---|
 | 1 | MICROCHIP_CIRCLE − PEBBLES_XL | **107,145** |
 | 2 | SLEEP_POD_POLYESTER − MICROCHIP_TRIANGLE | 59,715 |
@@ -52,7 +63,7 @@ The cross-category edge was much larger than within-category. Here's why this wa
 
 Some products appeared in many profitable pairs - acting as universal hedging legs:
 
-| Product | Appearances in top-50 OOS pairs |
+| Product | Appearances in top-50 pairs |
 |---|---|
 | SLEEP_POD_POLYESTER | 8 |
 | MICROCHIP_TRIANGLE | 8 |
@@ -77,7 +88,7 @@ We identified pairs that were profitable on *every individual day* (D2, D3, AND 
 | ... (8 more pairs) | | | | |
 | **Total** | **84,375** | **200,465** | **268,890** | **553,730** |
 
-Note the monotonic improvement: D2 was weakest (rolling window still warming up), D3 was strong, D4 was strongest. This suggested live D5+ performance would be at least as good as D4.
+Note the monotonic improvement: D2 was weakest (rolling window still warming up), D3 was strong, D4 was strongest. We read this as a sign that live D5 would be at least as good as D4. It was not: the pairs had been picked using D4 itself.
 
 **Every single robust-core pair was cross-category.** Within-category pairs were real but less stable day-to-day.
 

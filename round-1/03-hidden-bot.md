@@ -36,7 +36,7 @@ The Dumb Bot exploit contributed ~1.5K of the final 12.2K live score. Implementa
 
 ## Lesson Learned
 
-**The biggest PnL gain in Round 1 came from a competitor tip, not from data analysis.** All our research (V13–V16, asymmetry signal, bot sniping) produced zero incremental alpha. The Dumb Bot discovery - found by probing live, not by analyzing CSVs - was worth +1.5K.
+**The biggest PnL gain in Round 1 came from a competitor tip, not from data analysis.** All our research (V13–V16, asymmetry signal, bot sniping) produced zero incremental alpha. The Dumb Bot was found by beast, who probed the live platform, and passed on to us. It was worth +1.5K.
 
 **Implication for future rounds:** Submit test strategies on Day 1 to probe for hidden bots. Don't wait for the data to tell you everything - some edges only exist in live.
 

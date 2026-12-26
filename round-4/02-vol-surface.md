@@ -32,15 +32,15 @@ After the second error: **no claim about implied volatility or smile shape ships
 
 ## Daily σ Recalibration
 
-The single-vol did need daily updating as TTE decreased:
+**Corrected:** an earlier version of this page showed σ rising from 0.31 to 0.36 and called that expected. It came from using the wrong days to expiry. The three data days had 7, 6 and 5 days left, not 4, 3 and 2.
 
-| Day | TTE | σ (annualized) |
-|---|---|---|
-| Day 1 | 4 days | 0.3133 |
-| Day 2 | 3 days | 0.3318 |
-| Day 3 | 2 days | 0.3636 |
+| Day | TTE used first (wrong) | σ with wrong TTE | Correct TTE | σ with correct TTE |
+|---|---|---|---|---|
+| Day 1 | 4 days | 0.3133 | 7 days | **0.237** |
+| Day 2 | 3 days | 0.3318 | 6 days | **0.235** |
+| Day 3 | 2 days | 0.3636 | 5 days | **0.230** |
 
-The rising σ as TTE shrinks is expected - shorter time horizon means proportionally more daily variance relative to remaining time. We recalibrated each day using the previous day's realized vol.
+Option prices depend on σ√T, so a T that is too small makes σ look too big: σ_correct = σ_wrong × √(T_wrong / T_correct). With the right T, volatility is flat across the three days and matches the 0.232 from Round 3. The submitted Round 4 file used the correct days.
 
 ## Key Takeaway
 

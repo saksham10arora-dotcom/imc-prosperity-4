@@ -4,7 +4,7 @@
 
 Scripts: `08_portfolio_greedy.py`, `09_day_stability.py`, `16_proper_oos_portfolio.py`, `10_fill_cost.py`
 
-After the pair sweep (Step 04), we had 471 profitable pairs. The initial headline was bold: "K=1 portfolio of 23 cross-category pairs = **552,415 OOS PnL.**"
+After the pair sweep (Step 04), we had 471 pairs that made more than 5,000 on D4. The initial headline was bold: "K=1 portfolio of 23 cross-category pairs = **552,415 OOS PnL.**"
 
 Then we looked more carefully at how that number was computed - and caught ourselves cheating.
 
